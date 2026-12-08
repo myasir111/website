@@ -75,6 +75,18 @@ module.exports = {
       'A. V. Oppenheim and A. S. Willsky, Signals and Systems (Prentice Hall): modulation',
     ],
   },
+  'psd': {
+    adds: [
+      ['The random error in one formula', 'Bendat and Piersol write the scatter of an averaged PSD as \\(\\varepsilon_r\\approx1/\\sqrt{B_eT_r}\\): \\(B_e\\) is the bandwidth of one bin and \\(T_r\\) the whole record. It is the lesson’s \\(1/\\sqrt K\\) in other words. For pieces with no window and no overlap, \\(B_e=1/T_s\\) and \\(T_r=KT_s\\), so \\(B_eT_r=K\\).'],
+      ['Check the units', 'Test specifications call the same thing an ASD, acceleration spectral density, in g²/Hz. Some analysers show the square root instead, in g/√Hz, and some label a plain amplitude spectrum “PSD”. Before comparing a reading with a limit, check which one is on the axis.'],
+    ],
+    read: [
+      'J. S. Bendat and A. G. Piersol, Random Data: Analysis and Measurement Procedures (Wiley): the PSD, its errors and averaging',
+      'A. Brandt, Noise and Vibration Analysis: Signal Analysis and Experimental Procedures (Wiley): scaling spectra in practice',
+      'P. D. Welch (1967), The use of fast Fourier transform for the estimation of power spectra, IEEE Transactions on Audio and Electroacoustics 15',
+      'J. W. Miles (1954), On structural fatigue under random loading, Journal of the Aeronautical Sciences 21',
+    ],
+  },
   'mass-on-a-spring': {
     adds: [
       ['The spring’s own mass', 'A heavy spring moves too. Its tip moves fully and its fixed end not at all, and an energy argument (Rayleigh) gives about a third of its mass to add: $$f_n\\approx\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m+m_s/3}}$$ A-level questions sometimes give the spring’s mass for this reason.'],

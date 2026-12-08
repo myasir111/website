@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#0c0c0b">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power Spectral Density (PSD), Explained · Nodal</title>
+  <link rel="canonical" href="https://nodallab.dev/explainers/psd/">
+  <meta name="description" content="Why an FFT's noise floor halves when the record gets four times longer, what power per hertz fixes, how averaging smooths a PSD, and how a pipe's PSD gives damping and RMS.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="The PSD: power per hertz">
+  <meta property="og:description" content="Same noise, two FFTs, two different floors. Power per hertz makes them agree, averaging makes it smooth, and on a pipe its area gives the RMS and its hump the damping. A short film, an averaging board and the maths.">
+  <meta property="og:image" content="https://nodallab.dev/explainers/psd/og.jpg">
+  <meta property="og:url" content="https://nodallab.dev/explainers/psd/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    .video { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #000; display: block; margin: 28px 0 8px; aspect-ratio: 16 / 9; height: auto; }
+    .eq { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    .series-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 40px; font-size: 15px; }
+    .sim canvas#welch { height: 220px; }
+    .readout { display: flex; gap: 8px 24px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: var(--muted); }
+    .readout b { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .two .cap h3 { font: 400 26px/1.1 var(--serif); margin: 6px 0 8px; }
+    .two .cap .fix { color: var(--good); font-weight: 600; }
+    @media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The PSD: power per hertz","description":"Why an FFT's noise floor moves with the record length, what power per hertz fixes, how averaging smooths a PSD, and how a pipe's PSD gives damping and RMS.","author":{"@type":"Person","name":"Muhammad Yasir","url":"https://nodallab.dev/about.html"},"datePublished":"2026-12-08","dateModified":"2026-12-08","image":"https://nodallab.dev/explainers/psd/og.jpg","mainEntityOfPage":"https://nodallab.dev/explainers/psd/"},{"@type":"VideoObject","name":"The PSD: power per hertz","description":"A short animated film with captions and music: a tone in noise split into its sines in 3D, two record lengths with two different FFT noise floors, power per hertz, Welch averaging as a waterfall, and a pipe's PSD read for its pump tone, its mode, its damping and its RMS.","thumbnailUrl":"https://nodallab.dev/explainers/psd/poster.jpg","uploadDate":"2026-12-08","duration":"PT2M25S","contentUrl":"https://nodallab.dev/explainers/psd/psd.mp4"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Explainers","item":"https://nodallab.dev/explainers/"},{"@type":"ListItem","position":2,"name":"Power spectral density"}]}]}</script>
+</head>
+<body class="article">
+<div class="progress-bar" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">nodal<span>.</span></a>
+    <nav class="nav">
+      <a href="../" class="active">Explainers</a>
+      <a href="../../lab/">Lab</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../resources.html">Resources</a>
+      <a href="../../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="padding-bottom:0">
+    <p class="eyebrow"><a href="../">Explainers</a> · FFT series · Part 5</p>
+    <h1>The PSD: <em>power per hertz</em></h1>
+    <p class="meta">December 2026 · 2½ min film, with music · interactive</p>
+  </section>
+
+  <video class="video" controls playsinline preload="none" poster="poster.jpg" width="1920" height="1080">
+    <source src="psd.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="psd.mp4">Download it</a> instead.
+  </video>
+  <p class="meta">The film from the LinkedIn post. No voice: captions are on screen. Music: “Spread the Light” by Vocalista.</p>
+
+  <div class="prose">
+    <p><b>What the film shows.</b> Turbulent flow shakes a pipe, and the signal never repeats. A 0.5 g tone buried in 1 g of random noise opens up in 3D into its sines, one per frequency; seen along the time axis, each sine’s height is the FFT. Record four times longer and the tone stays at 0.5 g, but the noise floor halves. Square, halve and divide by the bin width, and both records agree on the noise: 0.002 g²/Hz. One record is still jagged, so the film cuts it into 31 windowed pieces, stacks their PSDs as a waterfall and averages them. Back on the pipe: a spike from the pump at 25 Hz, a hump from a pipe mode at 45 Hz whose width gives 3 % damping, and an area that gives the RMS.</p>
+
+    <div class="two">
+      <div class="cap"><span class="cap-n">SPECTRUM</span><h3>Tones by height</h3><p>Right for a steady tone. The noise floor moves with the record length.</p></div>
+      <div class="cap"><span class="cap-n">PSD</span><h3>Random by area</h3><p>Power per hertz: the noise level stays put. <span class="fix">The area is the mean square.</span></p></div>
+    </div>
+
+    <h2>Same noise, two heights</h2>
+    <p>An FFT of a record \(T\) seconds long has bins \(\Delta f = 1/T\) wide. A tone sits in one bin whatever \(T\) is. Noise is spread over every frequency, so a narrower bin catches less of it. For white noise with RMS \(\sigma\), sampled at \(f_s\), each bin’s amplitude averages</p>
+    <div class="eq">$$A_{\text{rms}}=\frac{2\sigma}{\sqrt{f_sT}},$$</div>
+    <p>so four times the record gives half the floor: 0.063 g for one second, 0.032 g for four. Neither is “the noise”. An amplitude spectrum gives the right height for tones and a height for noise that depends on your settings.</p>
+
+    <h2>Power per hertz</h2>
+    <p>Square the amplitude and halve it: that is the bin’s mean square. Divide by the bin’s width:</p>
+    <div class="eq">$$G(f)=\frac{A^2/2}{\Delta f}\quad\big[\text{g}^2/\text{Hz}\big].$$</div>
+    <p>For white noise the \(T\) cancels: \(G=2\sigma^2/f_s\), which is 0.002 g²/Hz for 1 g of noise sampled at 1,000 Hz. That is just the noise’s \(\sigma^2\) spread evenly from 0 to 500 Hz. A tone does the opposite: its height grows as \(A^2T/2\), but its area, height times bin width, stays \(A^2/2\). So on a PSD, read random vibration by its level and tones by their area.</p>
+    <p>And the area is the point. By Parseval’s theorem, the area under a PSD on a linear scale is the mean square of the signal, so</p>
+    <div class="eq">$$x_{\text{rms}}=\sqrt{\int_0^{f_s/2}G(f)\,df},$$</div>
+    <p>and the area over any band is the RMS of that band alone.</p>
+
+    <h2>Smoothing it: average the pieces</h2>
+    <p>One record’s PSD is jagged, and a longer record doesn’t help: each bin of a single PSD scatters by about its own height, whatever \(T\) is. Welch’s method cuts the record into \(K\) pieces, windows each one (Hann) to stop leakage, and averages their PSDs:</p>
+    <div class="eq">$$G(f)\approx\frac1K\sum_{k=1}^{K}G_k(f),\qquad \text{scatter}\approx\frac{1}{\sqrt K},\qquad \Delta f=\frac{1}{T_{\text{piece}}}.$$</div>
+    <p>The price is resolution. Shorter pieces give more averages and wider bins. In the film, 4 s cut into 0.25 s pieces with 50 % overlap gives 31 averages, a scatter of about 18 %, and 4 Hz bins instead of 0.25 Hz.</p>
+
+    <h3>Try it</h3>
+  </div>
+
+  <div class="sim" id="welch-sim">
+    <div class="sim-head">
+      <span class="sim-label" style="margin:0">Averaging board · 4 s of 1 g white noise with a 0.5 g tone at 80 Hz</span>
+    </div>
+    <canvas id="welch" role="img" aria-label="Welch-averaged PSD of the 4 second record on a log scale, with the true noise level of 0.002 g squared per hertz"></canvas>
+    <div class="controls">
+      <label><span>Piece length: <span class="val" id="tval">0.25 s</span></span>
+        <input type="range" id="ts" min="0" max="5" step="1" value="3" aria-label="Piece length"></label>
+    </div>
+    <div class="readout"><span>Pieces K: <b id="rk">0</b></span><span>Bin width: <b id="rdf">0</b></span><span>Scatter: <b id="rsc">0</b></span><span>1/√K: <b id="rth">0</b></span></div>
+  </div>
+
+  <div class="prose">
+    <p>At 4 s there is one piece: the tone is a sharp spike, and the noise is a thick, ragged band on the log scale. Shorten the pieces and the band thins toward the true 0.002 g²/Hz while the tone’s peak goes blunt and low (its area doesn’t change).</p>
+
+    <h2>On a pipe: a spike, a hump and a floor</h2>
+    <p>The film ends on 256 s of a pipe’s vibration, averaged in 4 s pieces (127 averages, 0.25 Hz bins). The spike is a tone: the pump at</p>
+    <div class="eq">$$\frac{1500\ \text{rpm}}{60}=25\ \text{Hz}.$$</div>
+    <p>The hump is a pipe mode at 45 Hz, rung by the broadband push of the turbulent flow. A single mode’s hump falls to half its peak at \(f_n(1\pm\zeta)\), so its half-power width gives the damping:</p>
+    <div class="eq">$$\zeta\approx\frac{\Delta f}{2f_n}=\frac{46.25-43.54}{2\times45}=3.0\,\%.$$</div>
+    <p>The area gives the rest. The whole PSD integrates to 0.54 g RMS, matching the raw signal. The 35–55 Hz band alone gives 0.48 g: that one mode carries 78 % of the mean square, which is where a support or a brace change would pay off. A useful shortcut for a single mode: its RMS is about \(\sqrt{\pi\,\zeta\,f_n\,G_{\text{peak}}}\), here \(\sqrt{\pi\times0.030\times45\times0.0588}=0.50\) g. That is Miles’ equation, read straight off a PSD.</p>
+
+    <p class="callout">Derive the noise floor, power per hertz, the area rule, the scatter of one PSD and Welch’s fix, and the half-power damping, then read the pipe and a shaker test on a calculator, in <a href="../../lab/psd/">Lab lesson S8: Power spectral density</a>.</p>
+
+    <h2>Reading a PSD in practice</h2>
+    <p><b>Check the units.</b> g²/Hz is a PSD (test specifications call it an ASD). Some analysers show its square root in g/√Hz, and some label an amplitude spectrum “PSD”. Compare a reading with a limit only once the units match.</p>
+    <p><b>Log scales hide the area.</b> Plotted on a log axis, a broad low floor looks small and a narrow tall spike looks big. The RMS comes from the area on a linear scale; integrate, don’t eyeball.</p>
+    <p><b>Tones in a PSD.</b> A tone’s PSD peak depends on the bin width and the window (with Hann, the peak is \(A^2/2\) divided by \(1.5\,\Delta f\)). Read tones from an amplitude spectrum, or from the area under their peak.</p>
+    <p><b>Damping needs resolution.</b> The half-power width is only fair when at least five bins fit across it. Coarser bins widen the hump and overstate the damping, and close modes or a nearby tone spoil it.</p>
+    <p><b>Averages cost time.</b> Each piece needs \(1/\Delta f\) seconds of data. For 0.25 Hz bins and 30 averages at 50 % overlap, that is about 62 s of steady running.</p>
+
+    <h2>Downloads</h2>
+    <ul class="downloads">
+      <li><a href="psd_film.py" download>psd_film.py</a> <span class="muted">· the film: <code>manim -qh psd_film.py PSDFilm</code> (needs <a href="../wavelets/wavelets.py" download>wavelets.py</a> and psd_data.py beside it)</span></li>
+      <li><a href="psd_data.py" download>psd_data.py</a> <span class="muted">· the signals, the PSDs and a numerical check of every claim in the captions: <code>python psd_data.py</code></span></li>
+      <li><a href="../wavelets/film.py" download>film.py</a> <span class="muted">· an optional film finish: slow camera pushes and vignette</span></li>
+      <li><a href="psd.mp4" download>psd.mp4</a> <span class="muted">· the film, 1080p60 (the music track is not included in the code)</span></li>
+    </ul>
+
+    <h2>Further reading</h2>
+    <ul class="ref-list">
+      <li>J. S. Bendat and A. G. Piersol (2010). <i>Random Data: Analysis and Measurement Procedures</i>, 4th ed. Wiley.<span class="what">The reference: PSD definitions, bias and random errors, and how many averages you need.</span></li>
+      <li>A. Brandt (2011). <i>Noise and Vibration Analysis: Signal Analysis and Experimental Procedures.</i> Wiley.<span class="what">Scaling spectra and PSDs correctly in practice, windows and overlap.</span></li>
+      <li>P. D. Welch (1967). The use of fast Fourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms. <i>IEEE Transactions on Audio and Electroacoustics</i>, 15(2), 70–73.<span class="what">The averaging method used in the film.</span></li>
+      <li>F. J. Harris (1978). On the use of windows for harmonic analysis with the discrete Fourier transform. <i>Proceedings of the IEEE</i>, 66(1), 51–83.<span class="what">Window bandwidths (Hann: 1.5 bins) and overlap correlation.</span></li>
+      <li>J. W. Miles (1954). On structural fatigue under random loading. <i>Journal of the Aeronautical Sciences</i>, 21(11), 753–762.<span class="what">The single-mode RMS formula used for the pipe’s hump.</span></li>
+    </ul>
+
+    <div class="series-nav">
+      <a href="../sidebands/">← Part 4: Sidebands</a>
+      <a href="../../lab/psd/">Derive it in the Lab: Lesson S8 →</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-mark" aria-hidden="true">nodal<span>.</span></p>
+    <div class="foot-row">
+      <span>© 2026 Muhammad Yasir</span>
+      <a href="https://www.linkedin.com/in/muhammad-yasir-ali-khan/">LinkedIn</a>
+      <span class="sp"></span>
+      <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true">Motion: on</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Averaging board: the 4 s record (0.5 g at 80 Hz + 1 g white noise, fs = 1000 Hz, seeded), Welch with Hann pieces
+// and 50 % overlap, by direct DFT of the bins up to 200 Hz. Every readout is measured from the curve drawn.
+(function () {
+  const TAU = Math.PI * 2, FS = 1000, G0 = 0.002, PIECES = [4, 2, 1, 0.5, 0.25, 0.125];
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const cv = document.getElementById('welch'), sl = document.getElementById('ts');
+  let a = 114 >>> 0; const u = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const x = new Float64Array(4000);
+  for (let i = 0; i < 4000; i += 2) { const m = Math.sqrt(-2 * Math.log(Math.max(u(), 1e-12))), b = u(); x[i] = m * Math.cos(TAU * b); x[i + 1] = m * Math.sin(TAU * b); }
+  for (let i = 0; i < 4000; i++) x[i] += 0.5 * Math.sin(TAU * 80 * i / FS);
+  const memo = {};
+  function welch(Ts) {
+    if (memo[Ts]) return memo[Ts];
+    const N = Math.round(Ts * FS), kmax = Math.round(200 * Ts), hop = Math.floor(N / 2), w = new Float64Array(N), c = new Float64Array(N), s = new Float64Array(N);
+    let sw = 0; for (let n = 0; n < N; n++) { w[n] = 0.5 - 0.5 * Math.cos(TAU * n / N); sw += w[n] * w[n]; c[n] = Math.cos(TAU * n / N); s[n] = Math.sin(TAU * n / N); }
+    const G = new Float64Array(kmax + 1); let K = 0;
+    for (let n0 = 0; n0 + N <= 4000; n0 += hop, K++) {
+      for (let k = 1; k <= kmax; k++) { let re = 0, im = 0, idx = 0; for (let n = 0; n < N; n++) { const v = w[n] * x[n0 + n]; re += v * c[idx]; im -= v * s[idx]; idx += k; if (idx >= N) idx -= N; } G[k] += 2 * (re * re + im * im) / (FS * sw); }
+    }
+    for (let k = 0; k <= kmax; k++) G[k] /= K;
+    const nz = []; for (let k = 1; k <= kmax; k++) if (Math.abs(k - 80 * Ts) > 3) nz.push(G[k]);
+    const m = nz.reduce((p, q) => p + q, 0) / nz.length, sd = Math.sqrt(nz.reduce((p, q) => p + (q - m) ** 2, 0) / nz.length);
+    return (memo[Ts] = { G, K, df: 1 / Ts, Ts, sc: sd / m });
+  }
+  function draw() {
+    const Ts = PIECES[+sl.value], W = welch(Ts);
+    document.getElementById('tval').textContent = Ts + ' s';
+    document.getElementById('rk').textContent = W.K;
+    document.getElementById('rdf').textContent = W.df.toFixed(W.df < 1 ? 2 : 0) + ' Hz';
+    document.getElementById('rsc').textContent = '±' + Math.round(100 * W.sc) + ' %';
+    document.getElementById('rth').textContent = '±' + Math.round(100 / Math.sqrt(W.K)) + ' %';
+    const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight; cv.width = w * d; cv.height = h * d;
+    const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
+    const ink = css('--ink'), muted = css('--muted'), line = css('--line'), orange = css('--accent-2') || '#d95926';
+    const L = 46, R = 10, T = 10, B = 22, X = (f) => L + (w - L - R) * f / 200, Y = (lg) => T + (h - T - B) * (0 - lg) / 5;
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, h - B); g.lineTo(w - R, h - B); g.stroke();
+    g.fillStyle = muted; g.font = '12px "JetBrains Mono", monospace';
+    g.textAlign = 'center'; [0, 40, 80, 120, 160, 200].forEach((f) => g.fillText(f === 200 ? '200 Hz' : f, X(f), h - 6));
+    g.textAlign = 'right'; [[-1, '10⁻¹'], [-3, '10⁻³'], [-5, '10⁻⁵']].forEach(([lg, s]) => g.fillText(s, L - 6, Y(lg) + 4));
+    g.strokeStyle = ink; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(L, Y(Math.log10(G0))); g.lineTo(w - R, Y(Math.log10(G0))); g.stroke(); g.setLineDash([]);
+    g.textAlign = 'right'; g.fillStyle = ink; g.fillText('true level 0.002 g²/Hz', w - R - 4, Y(Math.log10(G0)) - 8);
+    g.save(); g.beginPath(); g.rect(L, T, w - L - R, h - T - B); g.clip();
+    g.strokeStyle = orange; g.lineWidth = W.K > 10 ? 2.4 : 1.2; g.lineJoin = 'round'; g.beginPath();
+    for (let k = 1; k < W.G.length; k++) { const px = X(k / Ts), py = Y(Math.log10(Math.max(W.G[k], 1e-9))); k > 1 ? g.lineTo(px, py) : g.moveTo(px, py); }
+    g.stroke(); g.restore();
+  }
+  sl.addEventListener('input', draw); addEventListener('resize', draw); draw();
+})();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script src="../../js/plate.js" defer></script>
+<script defer src="../../js/site.js"></script>
+</body>
+</html>

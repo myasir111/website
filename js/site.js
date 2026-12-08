@@ -181,6 +181,10 @@
       return [[C.orange, 0.42 * e, 0.6], [C.orange, -0.42 * e, 0.6], [C.ink, 0.42 * e * Math.sin(TAU * 11 * x)]]; },
     standing: (x, t) => { const s = 0.7 * Math.sin(TAU * 2.5 * x);      // a wave and its echo: a fixed shape times a clock
       return [[C.muted, s, 0.35], [C.muted, -s, 0.35], [C.blue, s * Math.cos(TAU * 0.5 * t)]]; },
+    psd: (x, t) => { const h = (k) => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+      const k = Math.floor(x * 90), raw = -Math.log(h(k) + 0.02) - 1, a = 0.5 + 0.5 * Math.cos(TAU * t * 0.3);
+      const base = 0.95 * Math.exp(-(((x - 0.62) / 0.05) ** 2)) - 0.35;
+      return [[C.muted, base + 0.32 * raw, 0.3], [C.orange, base + 0.32 * a * raw]]; },
     leak: (x, t) => { const f = 4 + 0.5 * (0.5 - 0.5 * Math.cos(TAU * t * 0.5)); return [[C.ink, 0.7 * Math.cos(TAU * f * x)]]; },
   };
   function sparkBars(ctx, w, h, t, kind) {

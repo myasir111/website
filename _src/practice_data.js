@@ -57,6 +57,14 @@ module.exports = {
     ['On site', 'You want to see twins 2 Hz apart around a motor’s line, with a Hann window. How long must the record be?',
      'From the lesson, \\(T > 2/f_m = 2/2 = 1\\) s. Longer than 1 s, and in practice twice that, to separate them clearly.'],
   ],
+  'psd': [
+    ['Warm-up', 'A test PSD is flat at 0.005 g²/Hz from 10 to 410 Hz and zero elsewhere. What is its RMS?',
+     'The area is a rectangle: \\(0.005\\times(410-10)=2\\) g². The RMS is \\(\\sqrt2=1.41\\) g.'],
+    ['Stretch', 'You have 60 s of data and average Hann pieces 4 s long with 50% overlap. How many pieces, how wide are the bins, and how much does each bin still scatter?',
+     '\\(K=2\\times60/4-1=29\\) pieces. \\(\\Delta f=1/4=0.25\\) Hz. Scatter \\(\\approx1/\\sqrt{29}=0.19\\), about ±19% per bin.'],
+    ['On site', 'A pipe PSD has a hump at 32 Hz: peak 0.02 g²/Hz, half power at 31.2 and 32.8 Hz. Find the damping and the hump’s RMS. How long must each averaged piece be to read the width fairly?',
+     '\\(\\zeta=(32.8-31.2)/(2\\times32)=0.025\\). RMS \\(\\approx\\sqrt{\\pi\\times0.025\\times32\\times0.02}=\\sqrt{0.0503}=0.22\\) g. For five bins across 1.6 Hz the bins must be 0.32 Hz or finer, so pieces of at least \\(1/0.32\\approx3.1\\) s.'],
+  ],
   'mass-on-a-spring': [
     ['Warm-up', 'A 2 kg mass hangs on a spring of 800 N/m. What is its natural frequency?',
      '$$\\omega_n=\\sqrt{\\frac{800}{2}}=\\sqrt{400}=20\\ \\text{rad/s},\\qquad f_n=\\frac{20}{2\\pi}=3.18\\ \\text{Hz}$$'],
