@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#0c0c0b">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valve Transients: Why Pipes Kick, Explained · Nodal</title>
+  <link rel="canonical" href="https://nodallab.dev/explainers/valve-transients/">
+  <meta name="description" content="Why a pipe kicks when a valve opens or closes: where the push comes from, why it points against the flow, how long it lasts, and how opening time, supports and pipe length change it.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Valve transients: why does the pipe kick?">
+  <meta property="og:description" content="A valve opens and the pipe jumps before the gas has reached the first bend. A film, a board where you change the opening time, and the maths.">
+  <meta property="og:image" content="https://nodallab.dev/explainers/valve-transients/og.jpg">
+  <meta property="og:url" content="https://nodallab.dev/explainers/valve-transients/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    .video { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #000; display: block; margin: 28px 0 8px; aspect-ratio: 16 / 9; height: auto; }
+    .eq { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    .series-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 40px; font-size: 15px; }
+    .sim canvas#kick { height: 260px; }
+    .readout { display: flex; gap: 8px 24px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: var(--muted); }
+    .readout b { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .two .cap h3 { font: 400 26px/1.1 var(--serif); margin: 6px 0 8px; }
+    .two .cap .fix { color: var(--good); font-weight: 600; }
+    @media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Valve transients: why does the pipe kick?","description":"Why a pipe kicks when a valve opens or closes, how big the push is, how long it lasts, and what makes it small.","author":{"@type":"Person","name":"Muhammad Yasir","url":"https://nodallab.dev/about.html"},"datePublished":"2026-12-29","dateModified":"2026-12-29","image":"https://nodallab.dev/explainers/valve-transients/og.jpg","mainEntityOfPage":"https://nodallab.dev/explainers/valve-transients/"},{"@type":"VideoObject","name":"Valve transients: why does the pipe kick?","description":"A captioned 3D film with music: the forces on a shut ball valve, the pressure waves that run both ways when it opens, the 34 kN kick on a 12 m straight, what carries it, what happens when the valve slams shut, and how opening time changes it.","thumbnailUrl":"https://nodallab.dev/explainers/valve-transients/poster.jpg","uploadDate":"2026-12-29","duration":"PT4M16S","contentUrl":"https://nodallab.dev/explainers/valve-transients/valve-transients.mp4"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Explainers","item":"https://nodallab.dev/explainers/"},{"@type":"ListItem","position":2,"name":"Valve transients"}]}]}</script>
+</head>
+<body class="article">
+<div class="progress-bar" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">nodal<span>.</span></a>
+    <nav class="nav">
+      <a href="../" class="active">Explainers</a>
+      <a href="../../lab/">Lab</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../resources.html">Resources</a>
+      <a href="../../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="padding-bottom:0">
+    <p class="eyebrow"><a href="../">Explainers</a> · Valves and piping</p>
+    <h1>Valve transients: <em>why does the pipe kick?</em></h1>
+    <p class="meta">December 2026 · 4¼ min film, with music · interactive</p>
+  </section>
+
+  <video class="video" controls playsinline preload="none" poster="poster.jpg" width="1920" height="1080">
+    <source src="valve-transients.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="valve-transients.mp4">Download it</a> instead.
+  </video>
+  <p class="meta">The film from the LinkedIn post. No voice: captions are on screen. Music: “Innovation” by Mountaineer, from Uppbeat.</p>
+
+  <div class="prose">
+    <p><b>What the film shows.</b> A valve opens and the pipe jumps, though nothing touched it. The film starts from the shut valve: 60 bar on one side, 15 on the other, 325 kN on the ball, and a pipe wall that cancels all of it. The valve opens, and the news runs both ways at the speed of sound. Halfway along a 12 m straight the film freezes: one elbow has heard, the other hasn’t, and 34 kN is left over. Then the supports catch it, the line settles into an ordinary flowing pipe, and the valve slams shut and kicks it the other way. The numbers are an invented example, not a real plant.</p>
+
+    <h2>Start with the valve shut</h2>
+    <p>Pressure pushes on area. The film’s pipe has \(A=0.0722\ \text{m}^2\) of bore, so the left side pushes with 433 kN and the right side with 108. What is left over, 325 kN, is the weight of 33 tonnes on one ball. The ball leans on its bearings, the bearings on the body, the body on the bolts, and the bolts on the pipe wall, which is stretched by the same pressures:</p>
+    <div class="eq">$$-433+325+108=0\ \text{kN}.$$</div>
+    <p>So the supports feel only the weight. That holds as long as the wall can pull. Put a bellows in the line and the wall can’t, so an anchor has to carry the whole 433 kN.</p>
+
+    <h2>The pipe doesn’t know yet</h2>
+    <p>When the valve opens, the gas further along has no way of knowing. The change has to travel through the gas, one layer pushing the next, at the speed of sound: 420 m/s here. And it travels both ways. Downstream, each layer shoves the one ahead. Upstream, each layer moves off and leaves room for the one behind, like cars at a green light: every car drives forward, and the “go” runs backward through the queue.</p>
+
+    <h2>Where 34 kN comes from</h2>
+    <p>In a short time \(\Delta t\) the front wakes up \(\rho A c\,\Delta t\) of gas and gives it speed \(v\). Force is momentum gained per second, so \(\Delta t\) cancels:</p>
+    <div class="eq">$$F=\frac{\rho A c\,\Delta t\,v}{\Delta t}=\dot m\,c=\Delta P\,A.$$</div>
+    <p>For 80 kg/s that is \(80\times420=33.6\) kN. The pressures give the same answer: the elbow that has heard is pushed with 142 kN, the one that hasn’t with 108. The pipe is pushed <i>against</i> the flow, because the gas is being pushed <i>with</i> it. It ends when the second elbow hears, after</p>
+    <div class="eq">$$t_d=\frac{L}{c}=\frac{12}{420}=29\ \text{ms}.$$</div>
+    <p>And the gas hitting the first bend? It does push there. But it moves at 76 m/s, so it needs 40 ms to cover 3 m, and it pushes with \(\dot m v\approx6\) kN. The news covers the same 3 m in 7 ms and brings more than five times the force.</p>
+
+    <h2>What makes it small: time</h2>
+    <p>If the flow builds up over a time \(T\) that is longer than \(L/c\), both elbows hear almost the same story at any moment, and only a little is left over:</p>
+    <div class="eq">$$F=\frac{\dot m L}{T}\qquad\text{instead of}\qquad F=\dot m c.$$</div>
+    <h3>Try it</h3>
+  </div>
+
+  <div class="sim" id="kick-sim">
+    <div class="sim-head"><span class="sim-label" style="margin:0">Opening board · 80 kg/s, 420 m/s, one straight between two elbows</span></div>
+    <canvas id="kick" role="img" aria-label="Force on the straight over time, and the load its supports feel, for the chosen opening time, length and natural frequency"></canvas>
+    <div class="controls">
+      <label><span>Valve opens in: <span class="val" id="vT"></span></span><input type="range" id="sT" min="0" max="100" step="1" value="0" aria-label="Opening time"></label>
+      <label><span>Straight: <span class="val" id="vL"></span></span><input type="range" id="sL" min="3" max="40" step="1" value="12" aria-label="Length of the straight"></label>
+      <label><span>Pipe swings at: <span class="val" id="vf"></span></span><input type="range" id="sf" min="2" max="30" step="1" value="12" aria-label="Natural frequency"></label>
+    </div>
+    <div class="readout"><span>L/c: <b id="r1"></b></span><span>Peak push: <b id="r2"></b></span><span>Swings to: <b id="r3"></b></span><span>Supports feel: <b id="r4"></b></span></div>
+  </div>
+
+  <div class="prose">
+    <p>Start at “instant” and slow the valve down. Nothing improves until the opening takes longer than \(L/c\). After that, twice the time is half the push. The board leaves out reflections from the ends of the line, which can roughly double a slow opening’s small force: that is why the film’s step-by-step calculation gives 2 kN for one second, and the board gives 1.</p>
+
+    <h2>What the supports have to catch</h2>
+    <p>Nothing inside the pipe balances the kick, so the pipe moves until its supports push back. A pipe on its supports is a mass on a spring, and a short push can swing it further than the same push held still:</p>
+    <div class="eq">$$\text{DLF}=2\sin(\pi f_n t_d)\le 2.$$</div>
+    <p>At 12 Hz the film’s 29 ms kick gives 1.76, or about 1.7 with a little damping. The force then goes from the stop to the steel to the foundation, so every one of them has to be able to take it sideways.</p>
+
+    <h2>Closing: the same news, the opposite sign</h2>
+    <p>Slam the valve and the gas piles up on the left and pulls away on the right. The kick comes back with the same size, pointing with the flow. So the supports have to hold both ways, on both sides of the valve. In a liquid this is water hammer, and it is much larger for the same speed because the liquid is so much denser.</p>
+    <p>Does it matter in gas? It depends on speed. The HSE’s screening report treats the closing of a gas valve as negligible, because the gas takes it up by squeezing. An ASME paper works through a steam line whose stop valve shuts in a tenth of a second and gets about 95 kN on a 12 m straight. Shut it gently and gas just squeezes. Shut it fast and it kicks.</p>
+
+    <p class="callout">Derive all of it line by line, from the shut valve to the swing, then work the film’s line and a published water line on a calculator, in <a href="../../lab/valve-transients/">Lab lesson P6: Valve transients</a>.</p>
+
+    <h2>On site</h2>
+    <p><b>Compare the opening time with \(L/c\), not with a feeling.</b> A 12 m straight in this gas has \(L/c=29\) ms, so a tenth of a second is already three times slower than the news. In a liquid the news is faster still, but reflections from far away can keep a slow closing dangerous, so check the whole line.</p>
+    <p><b>Screen it first.</b> The Energy Institute’s guidelines screen process pipework for vibration, and fast valve operation is one of the causes they cover. The older HSE report applies the same idea to fast acting valves and shows the working.</p>
+    <p><b>Then calculate it properly.</b> If a line fails the screen, use a transient analysis. Lang and Walters show why multiplying the end pressures by the area can be badly wrong once there is a valve, a restriction or friction inside the straight, and they give a method that isn’t.</p>
+    <p><b>Look at the small connections.</b> One kick rarely breaks anything. The HSE report describes a small drain connection in the North Sea that failed in fatigue after several years of a nearby valve operating, on a line whose steady vibration was minimal.</p>
+    <p><b>How good is the simple formula?</b> \(\dot mc\) treats the wave as small. For this example the exact relations for a shock in the gas give 31 kN and the HSE’s formula gives 31 kN, against 33.6 here. Good enough to understand it and to size a first guess. Not a substitute for the calculation.</p>
+
+    <h2>Downloads</h2>
+    <ul class="downloads">
+      <li><a href="valve_truth.py" download>valve_truth.py</a> <span class="muted">· every number in the film, including the step-by-step wave calculation: <code>python valve_truth.py</code></span></li>
+      <li><a href="valve-transients-code.zip" download>valve-transients-code.zip</a> <span class="muted">· the 3D scene (three.js), the maths scenes (Manim) and the edit; the music, fonts and valve model are not included</span></li>
+      <li><a href="valve-transients.mp4" download>valve-transients.mp4</a> <span class="muted">· the film, 1080p30</span></li>
+    </ul>
+
+    <h2>Further reading</h2>
+    <ul class="ref-list">
+      <li>Energy Institute (2008). <i>Guidelines for the Avoidance of Vibration Induced Fatigue Failure in Process Pipework</i>, 2nd ed.<span class="what">The usual first screen for process piping, including momentum changes from valves.</span></li>
+      <li>S. A. Lang and T. W. Walters (2022). Accurately Predicting Transient Fluid Forces in Piping Systems, Part 1: Fundamentals. <i>ASME PVP2022-84740</i>.<span class="what">Where the force comes from, from Newton’s laws up. The Lab lesson checks itself against its water example.</span></li>
+      <li>S. A. Lang and T. W. Walters (2022). Accurately Predicting Transient Fluid Forces in Piping Systems, Part 2: Applications. <i>ASME PVP2022-84748</i>.<span class="what">Six worked systems, including the fast steam valve.</span></li>
+      <li>Acoustic Technology Ltd for the HSE (2002). <i>Transient vibration guidelines for fast acting valves: screening assessment</i>. Offshore Technology Report 2002/028.<span class="what">A free screening method, and the North Sea drain connection.</span></li>
+      <li>E. B. Wylie and V. L. Streeter (1993). <i>Fluid Transients in Systems</i>. Prentice Hall.<span class="what">The standard textbook, and the wave method used for the film’s numbers.</span></li>
+    </ul>
+
+    <div class="series-nav">
+      <a href="../chladni/">← Chladni plates</a>
+      <a href="../../lab/valve-transients/">Derive it in the Lab: Lesson P6 →</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-mark" aria-hidden="true">nodal<span>.</span></p>
+    <div class="foot-row">
+      <span>© 2026 Muhammad Yasir</span>
+      <a href="https://www.linkedin.com/in/muhammad-yasir-ali-khan/">LinkedIn</a>
+      <span class="sp"></span>
+      <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true">Motion: on</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Opening board: a flow that ramps up linearly over T, one straight of length L. Force = c [m(near) - m(far)], and the
+// response of a mass on a spring (4 % damping) to it, summed exactly from four ramps. No reflections.
+(function () {
+  const TAU = 2 * Math.PI, C = 0.41995, M = 80, FULL = M * C, Z = 0.04, $ = (i) => document.getElementById(i);
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), cv = $('kick');
+  const Tof = (v) => (v == 0 ? 0 : Math.round(10 * Math.pow(200, v / 100)));     // 0, then 10 ms to 2 s, evenly spaced on a log scale
+  function step(t, w) { if (t <= 0) return 0; const wd = w * Math.sqrt(1 - Z * Z); return 1 - Math.exp(-Z * w * t) * (Math.cos(wd * t) + Z * w / wd * Math.sin(wd * t)); }
+  function rampInt(t, w) {                                                        // integral of the step response from 0 to t
+    if (t <= 0) return 0; const wd = w * Math.sqrt(1 - Z * Z), e = Math.exp(-Z * w * t), k = Z * w / wd, s2 = w * w, a = Z * w;
+    const Ic = (e * (wd * Math.sin(wd * t) - a * Math.cos(wd * t)) + a) / s2, Is = (wd - e * (a * Math.sin(wd * t) + wd * Math.cos(wd * t))) / s2;
+    return t - Ic - k * Is;
+  }
+  function draw() {
+    const T = Tof(+$('sT').value), L = +$('sL').value, f = +$('sf').value, td = L / C, w = TAU * f / 1000;
+    const r = (t) => (t <= 0 ? 0 : T === 0 ? 1 : Math.min(1, t / T)), push = (t) => FULL * (r(t) - r(t - td));
+    const R = (t) => (T === 0 ? step(t, w) : (rampInt(t, w) - rampInt(t - T, w)) / T), feel = (t) => FULL * (R(t) - R(t - td));
+    const X1 = Math.max(140, (T + td) * 1.15, 1.4 * 1000 / f), n = 1400; let pk = 0, pf = 0;
+    for (let i = 0; i <= 6000; i++) { const t = (T + td + 1000 / f) * i / 6000; pk = Math.max(pk, push(t)); pf = Math.max(pf, Math.abs(feel(t))); }
+    $('vT').textContent = T === 0 ? 'instant' : T < 1000 ? T + ' ms' : (T / 1000).toFixed(1) + ' s'; $('vL').textContent = L + ' m'; $('vf').textContent = f + ' Hz';
+    $('r1').textContent = td.toFixed(0) + ' ms'; $('r2').textContent = pk.toFixed(1) + ' kN'; $('r3').textContent = (pf / pk).toFixed(2) + '\u00d7'; $('r4').textContent = pf.toFixed(1) + ' kN';
+    const d = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight; cv.width = W * d; cv.height = H * d; const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
+    const l = 44, rr = 12, tp = 26, b = 24, Y0 = -60, Y1 = 70, X = (t) => l + (W - l - rr) * t / X1, Y = (v) => tp + (H - tp - b) * (Y1 - v) / (Y1 - Y0), red = css('--bad'), or = css('--ink'), mu = css('--muted'), li = css('--line'), ink = css('--ink');
+    g.font = '12px "JetBrains Mono", monospace'; g.strokeStyle = li; g.lineWidth = 1; g.beginPath(); g.moveTo(l, tp); g.lineTo(l, H - b); g.moveTo(l, Y(0)); g.lineTo(W - rr, Y(0)); g.stroke();
+    g.fillStyle = mu; g.textAlign = 'right'; [[33.6, '34'], [0, '0'], [-33.6, '-34'], [60, '60 kN']].forEach(([v, s]) => g.fillText(s, l - 6 + (v === 60 ? 14 : 0), Y(v) + 4 - (v === 60 ? 8 : 0)));
+    g.textAlign = 'center'; const st = [10, 20, 50, 100, 200, 500, 1000].find((q) => X1 / q <= (W < 480 ? 4 : 7)); for (let t = 0; t <= X1; t += st) g.fillText(t + (t + st > X1 ? ' ms' : ''), Math.min(X(t), W - 30), H - 6);
+    g.fillStyle = red; g.globalAlpha = 0.28; g.beginPath(); g.moveTo(X(0), Y(0)); for (let i = 0; i <= n; i++) { const t = X1 * i / n; g.lineTo(X(t), Y(push(t))); } g.lineTo(X(X1), Y(0)); g.fill(); g.globalAlpha = 1;
+    const line = (fn, col, lw) => { g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = 'round'; g.beginPath(); for (let i = 0; i <= n; i++) { const t = X1 * i / n; i ? g.lineTo(X(t), Y(fn(t))) : g.moveTo(X(t), Y(fn(t))); } g.stroke(); };
+    line(push, red, 2); line(feel, or, 2.6); g.textAlign = 'left'; g.fillStyle = red; g.fillText('\u25a0', l + 8, 16); g.fillStyle = or; g.fillText('\u25a0', l + (W < 480 ? 112 : 190), 16); g.fillStyle = ink; g.fillText(W < 480 ? 'the push' : 'the push from the gas', l + 22, 16); g.fillText('what the supports feel', l + (W < 480 ? 126 : 204), 16);
+  }
+  ['sT', 'sL', 'sf'].forEach((i) => $(i).addEventListener('input', draw)); addEventListener('resize', draw); draw();
+})();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script src="../../js/plate.js" defer></script>
+<script defer src="../../js/site.js"></script>
+</body>
+</html>

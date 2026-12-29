@@ -81,4 +81,12 @@ module.exports = {
     ['On site', 'Two accelerometers on one duct panel, 30 mm apart. At one mode, one reads 24 dB below the other. What share of the swing does it see, and what do you do?',
      'It sees \\(10^{-24/20}=0.063\\), about one sixteenth: it sits on or near that mode’s nodal line. Move it off the line, or measure at two or more points away from the middle and the symmetry lines, so no mode can hide.'],
   ],
+  'valve-transients': [
+    ['Warm-up', 'Nitrogen at 20 °C has \\(\\gamma=1.4\\) and \\(M=0.028\\) kg/mol. How fast does news travel in it, and how long would a kick last on a 10 m straight?',
+     '$$c=\\sqrt{\\frac{1.4\\times8.314\\times293}{0.028}}=349\\ \\text{m/s},\\qquad t_d=\\frac{10}{349}=28.7\\ \\text{ms}$$'],
+    ['Stretch', 'A gas line will carry 50 kg/s at \\(c=400\\) m/s. Its longest straight is 15 m, and the supports there can take a 3 kN push. How slowly must the flow build up? (Ignore reflections.)',
+     'An instant opening gives \\(50\\times400=20\\) kN, far too much. For a slow one, turn \\(F=\\dot mL/T\\) round: $$T=\\frac{\\dot mL}{F}=\\frac{50\\times15}{3000}=0.25\\ \\text s$$ Check it is “slow”: \\(L/c=15/400=37.5\\) ms, and 0.25 s is well past that. Reflections can about double a slow opening’s force, so aim for half a second or more.'],
+    ['On site', 'A fire-water line (bore 154 mm, wave speed 1,300 m/s) runs at 3 m/s when its valve shuts at once. Find the pressure step, the force on a 26 m straight and how long it lasts.',
+     '$$\\Delta P=\\rho cv=1000\\times1300\\times3=39\\ \\text{bar},\\qquad A=\\frac{\\pi\\times0.154^2}{4}=0.0186\\ \\text m^2$$ $$F=39\\times10^5\\times0.0186=73\\ \\text{kN},\\qquad t_d=\\frac{26}{1300}=20\\ \\text{ms}$$ The 39 bar adds to the pressure already in the pipe, so check the pressure rating as well as the supports.'],
+  ],
 };

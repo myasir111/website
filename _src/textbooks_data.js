@@ -113,4 +113,17 @@ module.exports = {
       'OpenStax, University Physics Volume 1: ch. 16, standing waves, free online',
     ],
   },
+  'valve-transients': {
+    adds: [
+      ['How good is the simple formula?', 'The lesson treats the wave as small: one density, one speed of sound. In a gas the back of a pressure wave runs faster than its front, so it steepens into a shock. For the film’s line the exact shock relations give a step of 4.3 bar and 31 kN, against 4.65 bar and 33.6 kN here: 8 % less. Good for understanding and first estimates. For design, use a transient analysis.'],
+      ['Another route to the same number', 'The HSE’s screening report for fast acting valves uses \\(F=\\dot m\\sqrt{\\dfrac{2\\gamma RT}{(\\gamma+1)M}}\\), the mass flow times the gas speed at the choke. For the film’s line it gives 31 kN.'],
+      ['Pressure at the ends is not the whole story', 'With a valve, a restriction or a lot of friction inside the straight, the pressures at its two elbows no longer give the force. Lang and Walters (2022) add up the change in mass flow along the pipe instead: (B) again, applied to every slice of fluid.'],
+    ],
+    read: [
+      'Energy Institute (2008), Guidelines for the Avoidance of Vibration Induced Fatigue Failure in Process Pipework, 2nd edition',
+      'S. A. Lang and T. W. Walters (2022), Accurately Predicting Transient Fluid Forces in Piping Systems, Parts 1 and 2, ASME PVP2022-84740 and PVP2022-84748',
+      'HSE (2002), Transient vibration guidelines for fast acting valves: screening assessment, Offshore Technology Report 2002/028',
+      'E. B. Wylie and V. L. Streeter (1993), Fluid Transients in Systems (Prentice Hall)',
+    ],
+  },
 };

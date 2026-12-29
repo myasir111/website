@@ -181,6 +181,7 @@
       return [[C.orange, 0.42 * e, 0.6], [C.orange, -0.42 * e, 0.6], [C.ink, 0.42 * e * Math.sin(TAU * 11 * x)]]; },
     standing: (x, t) => { const s = 0.7 * Math.sin(TAU * 2.5 * x);      // a wave and its echo: a fixed shape times a clock
       return [[C.muted, s, 0.35], [C.muted, -s, 0.35], [C.blue, s * Math.cos(TAU * 0.5 * t)]]; },
+    kick: (x, t) => { const p = x > 0.2 && x < 0.42 ? 1 : 0, u = x - 0.2, v = x - 0.42, s = (q) => (q > 0 ? 1 - Math.exp(-2.2 * q) * Math.cos(TAU * 2.6 * q) : 0), k = 0.75 + 0.25 * Math.sin(TAU * (t - 0.1)); return [[C.muted, 0.42 * p], [C.orange, 0.42 * k * (s(u) - s(v))]]; },
     psd: (x, t) => { const h = (k) => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
       const k = Math.floor(x * 90), raw = -Math.log(h(k) + 0.02) - 1, a = 0.5 + 0.5 * Math.cos(TAU * t * 0.3);
       const base = 0.95 * Math.exp(-(((x - 0.62) / 0.05) ** 2)) - 0.35;
