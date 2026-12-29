@@ -58,7 +58,7 @@ page = f'''<!doctype html>
   <div class="prose">
 {body}
 
-    <p class="muted" style="margin-top:32px">No affiliate links. Standards are paywalled; your company or institution may have access. DNV recommended practices and NASA reports are free.</p>
+    <p class="muted" style="margin-top:32px">No affiliate links. Standards are paywalled; your company or institution may have access. NASA reports are free.</p>
   </div>
 </main>
 
