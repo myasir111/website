@@ -73,7 +73,7 @@
     ind.style.transition = 'none'; home(); requestAnimationFrame(() => { ind.style.transition = ''; });
     addEventListener('resize', home);
     if (document.fonts) document.fonts.ready.then(home);
-    // phones: a menu button that opens the links over the sand
+    // phones: a menu button that drops the links down from the header
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'menu-btn'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'site-nav');
     btn.innerHTML = '<i aria-hidden="true"></i><span>Menu</span>';
@@ -83,6 +83,9 @@
     btn.addEventListener('click', () => setOpen(!root.classList.contains('menu-open')));
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setOpen(false); btn.focus(); } });
     nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    // a tap on the dimmed page, or turning the phone to a wide layout, closes it
+    document.addEventListener('click', (e) => { if (root.classList.contains('menu-open') && !e.target.closest('.site-header')) setOpen(false); });
+    matchMedia('(min-width: 721px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   }
 
   // ---------------------------------------------------------------- articles: an "On this page" rail in the left margin

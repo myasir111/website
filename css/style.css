@@ -589,14 +589,17 @@ html.still *, html.still *::before, html.still *::after { animation-duration: .0
   .js .menu-btn i::before { top: 0; } .js .menu-btn i::after { top: 6.5px; }
   html.menu-open .menu-btn i::before { top: 3.25px; transform: rotate(45deg); }
   html.menu-open .menu-btn i::after { top: 3.25px; transform: rotate(-45deg); }
-  .js .site-header .nav { position: fixed; inset: var(--hdr) 0 0 0; display: flex; flex-direction: column; gap: 4px; padding: 28px var(--gut);
-    background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-    overflow: visible; -webkit-mask-image: none; mask-image: none; visibility: hidden; opacity: 0; transition: opacity .3s var(--ease-arrive), visibility 0s .3s; }
-  html.menu-open .site-header .nav { visibility: visible; opacity: 1; transition: opacity .3s var(--ease-arrive); }
-  .js .site-header .nav a { font: 400 46px/1.1 var(--serif); color: var(--ink); padding: 8px 0; transform: translateY(24px); opacity: 0; transition: transform .5s var(--ease-arrive), opacity .5s var(--ease-arrive); }
-  html.menu-open .site-header .nav a { transform: none; opacity: 1; }
-  html.menu-open .site-header .nav a:nth-child(2) { transition-delay: .04s; } html.menu-open .site-header .nav a:nth-child(3) { transition-delay: .08s; }
-  html.menu-open .site-header .nav a:nth-child(4) { transition-delay: .12s; } html.menu-open .site-header .nav a:nth-child(5) { transition-delay: .16s; }
+  /* A solid panel hung from the header. Not position:fixed: the header's backdrop-filter would make fixed children size to the header, not the screen. */
+  .js .site-header .nav { position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 6px var(--gut) 14px;
+    max-height: calc(100vh - var(--hdr)); max-height: calc(100dvh - var(--hdr)); overflow: hidden auto; -webkit-mask-image: none; mask-image: none;
+    background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 24px 48px rgb(0 0 0 / .5);
+    visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .2s var(--ease-arrive), transform .25s var(--ease-arrive), visibility 0s .25s; }
+  html.menu-open .site-header { background: var(--surface); }
+  html.menu-open .site-header .nav { visibility: visible; opacity: 1; transform: none; transition: opacity .2s var(--ease-arrive), transform .25s var(--ease-arrive); }
+  .js .site-header .nav a { font: 400 28px/1.15 var(--serif); color: var(--ink); padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .js .site-header .nav a:last-of-type { border-bottom: 0; }
+  .js .site-header .nav a::after { display: none; }
+  html.menu-open body::after { content: ""; position: fixed; inset: 0; z-index: 49; background: rgb(0 0 0 / .62); }
   .js .site-header .nav a.active { color: var(--accent-2); }
   .js .nav-ind { display: none; }
   html.menu-open { overflow: hidden; }
