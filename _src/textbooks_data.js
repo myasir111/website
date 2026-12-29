@@ -116,6 +116,7 @@ module.exports = {
   'valve-transients': {
     adds: [
       ['How good is the simple formula?', 'The lesson treats the wave as small: one density, one speed of sound. In a gas the back of a pressure wave runs faster than its front, so it steepens into a shock. For the film’s line the exact shock relations give a step of 4.3 bar and 31 kN, against 4.65 bar and 33.6 kN here: 8 % less. Good for understanding and first estimates. For design, use a transient analysis.'],
+      ['Why the shut valve’s forces must cancel', 'Take the whole straight, pipe and gas together, between its two elbows. Nothing inside is speeding up, so by (B) the net force on it is zero, whatever the pressures: \\(-P_1A+(P_1-P_2)A+P_2A=0\\). Pressure on a closed end is an internal force, passed on through bolts and pipe wall. Lang and Walters (2022) start from the same point.'],
       ['Another route to the same number', 'The HSE’s screening report for fast acting valves uses \\(F=\\dot m\\sqrt{\\dfrac{2\\gamma RT}{(\\gamma+1)M}}\\), the mass flow times the gas speed at the choke. For the film’s line it gives 31 kN.'],
       ['Pressure at the ends is not the whole story', 'With a valve, a restriction or a lot of friction inside the straight, the pressures at its two elbows no longer give the force. Lang and Walters (2022) add up the change in mass flow along the pipe instead: (B) again, applied to every slice of fluid.'],
     ],

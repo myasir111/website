@@ -1,4 +1,4 @@
-"""Truth block for 'The pipe doesn't know yet'. Every number on screen comes from here. All inputs are invented."""
+"""The film's forces, times and loads, and the step-by-step wave calculation behind them. All inputs are invented."""
 import json, numpy as np
 g,M,T,R=1.3,0.019,310.,8.314462
 ID,MD,P1,P2=0.3032,80.,60e5,15e5
@@ -45,4 +45,10 @@ def sdof(F,fn,z=.02):
     return np.array(o)
 for fn in (5,10,17.5,25): 
     P=np.zeros(2400);P[:round(12/c/DT)]=1;print('DLF one kick L/c=28.6ms at',fn,'Hz',round(abs(sdof(P,fn)).max(),2))
+# ---- the rest of the film's numbers
+print(f"shut: P1*A {P1*A/1e3:.1f} kN  P2*A {P2*A/1e3:.1f} kN  left over on the bore {(P1-P2)*A/1e3:.1f} kN = {(P1-P2)*A/9.81/1e3:.1f} tonnes; sum {abs(-P1*A+(P1-P2)*A+P2*A)/1e3:.1f} kN; bellows anchor {P1*A/1e3:.0f} kN")
+u=MD/(rho(P2+dP)*A)
+print(f"kick lasts L/c {12/c*1e3:.1f} ms; valve's own straight 2*m*c {2*MD*c/1e3:.0f} kN; first bend at 3 m: news {3/c*1e3:.1f} ms, gas {3/u*1e3:.0f} ms and m*v {MD*u/1e3:.1f} kN")
+P=np.zeros(2400);P[:round(12/c/DT)]=1
+print(f"swing at 12 Hz: {abs(sdof(P,12.,.04)).max():.2f}x with 4 % damping, {2*np.sin(np.pi*12*12/c):.2f}x with none (2 sin(pi f t))")
 json.dump(dict(c=c,A=A,dP=dP,F=MD*c,P1=P1,P2=P2,ud=MD/(rho(P2+dP)*A),uu=MD/(rho(P1-dP)*A),slow={n:float(abs(v).max()) for n,v in F1.items()}),open('truth.json','w'))

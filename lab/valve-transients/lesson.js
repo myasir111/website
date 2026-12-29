@@ -132,7 +132,8 @@
     [r`(P_1-P_2)A=433-108=325\ \text{kN}`, '← the weight of 33 tonnes', 3],
     ['>The gas also pushes on the elbows, away from the valve, so the pipe wall is in tension: it pulls the valve left with 433 and right with 108. Add up every force on the valve, right positive:'],
     [r`-433+325+108=0`, '', 4, 'box'],
-    ['>The pipe wall closes the loop. The supports carry only the weight. (Cut the wall with a bellows and that 433 kN has nowhere to go but an anchor.)'],
+    ['>The pipe wall closes the loop, so the supports are asked for no net push. (Cut the wall with a bellows and that 433 kN has nowhere to go but an anchor.)'],
+    ['>“Net” matters. If the pipe is free to stretch, the supports carry only the weight. If stiff stops hold it at both ends, each one takes a share as the pressure stretches the pipe: equal and opposite, so still zero in total.'],
   ]);
   WORK.push([
     ['>The valve opens. Gas on the right is squeezed by its neighbour, starts to move right, and squeezes the next layer. Pressure rises. The edge of the moving region runs right, at \\(c\\).'],

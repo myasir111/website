@@ -64,7 +64,8 @@
     <h2>Start with the valve shut</h2>
     <p>Pressure pushes on area. The film’s pipe has \(A=0.0722\ \text{m}^2\) of bore, so the left side pushes with 433 kN and the right side with 108. What is left over, 325 kN, is the weight of 33 tonnes on one ball. The ball leans on its bearings, the bearings on the body, the body on the bolts, and the bolts on the pipe wall, which is stretched by the same pressures:</p>
     <div class="eq">$$-433+325+108=0\ \text{kN}.$$</div>
-    <p>So the supports feel only the weight. That holds as long as the wall can pull. Put a bellows in the line and the wall can’t, so an anchor has to carry the whole 433 kN.</p>
+    <p>So the pressure asks the supports for no net push, and if the pipe is free to stretch they feel only the weight. Two things can change that. Stiff stops at <i>both</i> ends hold the pipe back as the pressure stretches it, so each picks up a load. Those loads are equal and opposite, so they still add up to zero, but each stop has to take its own. And a bellows takes away the wall’s pull altogether, so an anchor has to carry the 433 kN.</p>
+    <p class="muted">(325 kN is the push across the pipe’s bore. The ball’s own bearings carry somewhat more, because the seat seals on a wider circle than the bore. That extra stays inside the valve body.)</p>
 
     <h2>The pipe doesn’t know yet</h2>
     <p>When the valve opens, the gas further along has no way of knowing. The change has to travel through the gas, one layer pushing the next, at the speed of sound: 420 m/s here. And it travels both ways. Downstream, each layer shoves the one ahead. Upstream, each layer moves off and leaves room for the one behind, like cars at a green light: every car drives forward, and the “go” runs backward through the queue.</p>
@@ -116,7 +117,7 @@
 
     <h2>Downloads</h2>
     <ul class="downloads">
-      <li><a href="valve_truth.py" download>valve_truth.py</a> <span class="muted">· every number in the film, including the step-by-step wave calculation: <code>python valve_truth.py</code></span></li>
+      <li><a href="valve_truth.py" download>valve_truth.py</a> <span class="muted">· the film’s forces, times and loads, and the step-by-step wave calculation: <code>python valve_truth.py</code></span></li>
       <li><a href="valve-transients-code.zip" download>valve-transients-code.zip</a> <span class="muted">· the 3D scene (three.js), the maths scenes (Manim) and the edit; the music, fonts and valve model are not included</span></li>
       <li><a href="valve-transients.mp4" download>valve-transients.mp4</a> <span class="muted">· the film, 1080p30</span></li>
     </ul>
