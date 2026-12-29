@@ -659,3 +659,12 @@ main :is(p, li, h1, h2, h3, .lede, .what, .part, .label, .eyebrow, dd, dt), .dir
 .rail.away { opacity: 0; pointer-events: none; }
 .facts .now-note { grid-column: 1 / span 5; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.6; }
 @media (max-width: 900px) { .facts .now-note { grid-column: 1 / -1; } }
+
+/* .tidy: calculator polish, opt-in per page (acoustic resonance first).
+   One left edge, right-aligned figures, blue only on the result that matters, calmer sand behind the intro. */
+.tidy .results :is(th, td):first-child { padding-left: 0; }
+.tidy .results :is(th, td):last-child { padding-right: 0; }
+.tidy .results :is(th, td).num { text-align: right; font-variant-numeric: tabular-nums; }
+.tidy .results td.num { color: var(--ink); }
+.tidy .results td.num.key { color: var(--accent); font-weight: 600; }
+.hero.tidy .lede { background: color-mix(in srgb, var(--bg) 82%, transparent); box-shadow: 0 0 16px 12px color-mix(in srgb, var(--bg) 82%, transparent); }

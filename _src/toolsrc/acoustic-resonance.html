@@ -1,13 +1,13 @@
 title: Acoustic Resonance & Dead Legs
 desc: Speed of sound in a gas, acoustic natural frequencies of pipes and closed side branches (dead legs), and the flow velocity range that can excite them by vortex shedding.
 ---
-  <section class="hero" style="padding-bottom:0">
+  <section class="hero tidy" style="padding-bottom:0">
     <p class="eyebrow"><a href="../">Tools</a> · Piping &amp; flow</p>
     <h1>Acoustic resonance &amp; dead legs</h1>
     <p class="lede">A closed side branch (dead leg, relief valve stub, PSV inlet) is a quarter-wave resonator. Flow across its mouth sheds vortices, and at the wrong velocity they lock onto the acoustic mode and pump up large pulsations.</p>
   </section>
 
-  <div class="tool" style="margin-top:32px">
+  <div class="tool tidy" style="margin-top:32px">
     <div class="panel">
       <label class="field"><span>Speed of sound from</span>
         <select id="cm"><option value="gas" selected>Gas properties</option><option value="direct">Enter directly</option></select>
@@ -27,7 +27,7 @@ desc: Speed of sound in a gas, acoustic natural frequencies of pipes and closed 
       </div>
       <label class="field"><span>Branch / pipe length L (m)</span><input id="L" type="number" value="1.2" step="any" min="0"></label>
       <label class="field"><span>End conditions</span>
-        <select id="bc"><option value="co" selected>Closed – open (dead leg off a main line)</option><option value="cc">Closed – closed</option><option value="oo">Open – open</option></select>
+        <select id="bc"><option value="co" selected>Closed – open (dead leg)</option><option value="cc">Closed – closed</option><option value="oo">Open – open</option></select>
       </label>
       <div class="row2">
         <label class="field"><span>Branch internal diameter d (mm)</span><input id="d" type="number" value="50" step="any" min="0"></label>
@@ -41,7 +41,7 @@ desc: Speed of sound in a gas, acoustic natural frequencies of pipes and closed 
         <div><div class="note">First acoustic mode</div><div class="big" id="o-f1">—<small>Hz</small></div></div>
       </div>
       <table class="results">
-        <thead><tr><th>Mode</th><th>Hz</th><th>Wavelength (m)</th></tr></thead>
+        <thead><tr><th>Mode</th><th class="num">Hz</th><th class="num">Wavelength (m)</th></tr></thead>
         <tbody id="out"></tbody>
       </table>
       <table class="results" style="margin-top:16px"><tbody id="vx"></tbody></table>
